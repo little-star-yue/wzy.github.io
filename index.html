@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的个人简历</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", sans-serif;
+        }
+        body {
+            background-color: #f5f5f5;
+            line-height: 1.6;
+        }
+        /* 头部样式 */
+        .header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.8;
+        }
+        /* 容器样式 */
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        /* 左侧栏（个人信息） */
+        .sidebar {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .sidebar h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .sidebar .info-item {
+            margin-bottom: 15px;
+        }
+        .sidebar .info-item span {
+            font-weight: bold;
+            color: #3498db;
+        }
+        /* 右侧栏（经历/获奖） */
+        .main-content {
+            flex: 2;
+            min-width: 300px;
+        }
+        .section {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        .section h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .section .item {
+            margin-bottom: 20px;
+        }
+        .section .item h3 {
+            color: #3498db;
+            margin-bottom: 5px;
+        }
+        .section .item .time {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-bottom: 8px;
+        }
+        /* 动画效果（JS控制） */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-in.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部 -->
+    <div class="header">
+        <h1>王子越</h1>
+        <p>前端开发实习生 | 热爱技术与设计</p>
+    </div>
+
+    <!-- 内容容器 -->
+    <div class="container">
+        <!-- 左侧：个人信息 -->
+        <div class="sidebar fade-in">
+            <h2>个人信息</h2>
+            <div class="info-item">
+                <span>性别：</span>男
+            </div>
+            <div class="info-item">
+                <span>年龄：</span>19
+            </div>
+            <div class="info-item">
+                <span>电话：</span>13089952006
+            </div>
+            <div class="info-item">
+                <span>邮箱：</span>wzy20060311.com
+            </div>
+            <div class="info-item">
+                <span>地址：</span>大连市金普新区
+            </div>
+
+            <h2>技能</h2>
+            <div class="info-item">
+                <span>前端技术：</span>HTML/CSS/JavaScript、Vue.js
+            </div>
+            <div class="info-item">
+                <span>工具：</span>Git、VS Code、Figma
+            </div>
+        </div>
+
+        <!-- 右侧：经历/获奖 -->
+        <div class="main-content">
+            <!-- 实习经历 -->
+            <div class="section fade-in">
+                <h2>实习经历</h2>
+                <div class="item">
+                    <h3>前端开发实习生 | XX科技有限公司</h3>
+                    <div class="time">2024.07 - 2024.09</div>
+                    <p>1. 参与公司官网的页面重构，使用HTML/CSS优化响应式布局，提升移动端体验；<br>
+                    2. 用JavaScript实现表单验证、轮播图等交互功能；<br>
+                    3. 协助 senior 开发完成Vue组件的封装与调试。</p>
+                </div>
+            </div>
+
+            <!-- 获奖情况 -->
+            <div class="section fade-in">
+                <h2>获奖情况</h2>
+                <div class="item">
+                    <h3>校“网页设计大赛”一等奖</h3>
+                    <div class="time">2023.11</div>
+                    <p>独立完成个人博客网站设计，融合了动效与响应式布局，获评委好评。</p>
+                </div>
+                <div class="item">
+                    <h3>国家奖学金</h3>
+                    <div class="time">2022.12</div>
+                    <p>学年专业成绩排名前1%，综合测评优秀。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 滚动时的渐入动画
+        function fadeInOnScroll() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                if (elementTop < windowHeight * 0.85) {
+                    element.classList.add('active');
+                }
+            });
+        }
+        // 初始化+滚动触发
+        window.addEventListener('load', fadeInOnScroll);
+        window.addEventListener('scroll', fadeInOnScroll);
+    </script>
+</body>
+</html>
